@@ -1,0 +1,1078 @@
+<!DOCTYPE html>  <html lang="pt-BR">  <head>  <meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  <title>SUPERBOT VIP IA</title>  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">  <style>  
+  
+*{  
+    margin:0;  
+    padding:0;  
+    box-sizing:border-box;  
+    font-family:'Orbitron',sans-serif;  
+}  
+  
+body{  
+    background:#000;  
+    color:#fff;  
+    overflow:hidden;  
+    position:relative;  
+}  
+  
+body::before{  
+    content:'';  
+    position:fixed;  
+    inset:0;  
+    background:  
+    radial-gradient(circle at center,  
+    rgba(0,225,255,.12),  
+    rgba(0,0,0,.96) 70%);  
+    z-index:-3;  
+}  
+  
+#matrix{  
+    position:fixed;  
+    inset:0;  
+    width:100%;  
+    height:100%;  
+    z-index:-2;  
+    opacity:.35;  
+}  
+  
+body::after{  
+    content:'';  
+    position:fixed;  
+    inset:0;  
+    background:  
+    linear-gradient(  
+    rgba(0,225,255,.03),  
+    rgba(0,0,0,.08)  
+    );  
+    z-index:-1;  
+    pointer-events:none;  
+}  
+  
+.top{  
+    width:100%;  
+    padding:14px 18px;  
+    display:flex;  
+    justify-content:space-between;  
+    align-items:center;  
+}  
+  
+.logo{  
+    font-size:24px;  
+    font-weight:800;  
+    background:#000;  
+    border:2px solid #00e1ff;  
+    padding:10px 22px;  
+    border-radius:14px;  
+    color:#00e1ff;  
+    box-shadow:  
+    0 0 10px #00e1ff,  
+    0 0 25px #00e1ff;  
+}  
+  
+.online-box{  
+    display:flex;  
+    align-items:center;  
+    gap:8px;  
+}  
+  
+.online-btn{  
+    width:10px;  
+    height:10px;  
+    border-radius:50%;  
+    background:#00ff00;  
+    box-shadow:  
+    0 0 10px #00ff00,  
+    0 0 20px #00ff00;  
+    animation:pulsar .8s infinite alternate;  
+}  
+  
+.online-text{  
+    font-size:11px;  
+    font-weight:800;  
+    color:#00ff00;  
+    text-shadow:0 0 10px #00ff00;  
+}  
+  
+.container{  
+    width:100%;  
+    height:calc(100vh - 70px);  
+    display:flex;  
+    justify-content:center;  
+    align-items:center;  
+    padding:15px;  
+}  
+  
+.box{  
+    width:100%;  
+    max-width:1100px;  
+    background:rgba(0,0,0,.72);  
+    border:2px solid #00e1ff;  
+    border-radius:20px;  
+    padding:18px;  
+    backdrop-filter:blur(8px);  
+    box-shadow:  
+    0 0 20px #00e1ff,  
+    0 0 40px rgba(0,225,255,.35);  
+}  
+  
+.titulo{  
+    text-align:center;  
+    font-size:18px;  
+    margin-bottom:15px;  
+    color:#00e1ff;  
+    text-shadow:  
+    0 0 10px #00e1ff,  
+    0 0 20px #00e1ff,  
+    0 0 40px #00e1ff;  
+}  
+  
+.status{  
+    width:100%;  
+    text-align:center;  
+    margin-bottom:15px;  
+    padding:12px;  
+    border-radius:12px;  
+    font-size:14px;  
+    font-weight:800;  
+    letter-spacing:1px;  
+    background:rgba(255,255,255,.05);  
+    border:1px solid rgba(0,225,255,.4);  
+    animation:neonPulse 1s infinite alternate;  
+}  
+  
+.status-blue{  
+    color:#00e1ff;  
+    text-shadow:  
+    0 0 5px #00e1ff,  
+    0 0 15px #00e1ff,  
+    0 0 30px #00e1ff;  
+}  
+  
+.status-green{  
+    color:#00ff66;  
+    text-shadow:  
+    0 0 5px #00ff66,  
+    0 0 15px #00ff66,  
+    0 0 30px #00ff66,  
+    0 0 60px #00ff66;  
+}  
+  
+.status-yellow{  
+    color:#ffe600;  
+    text-shadow:  
+    0 0 5px #ffe600,  
+    0 0 15px #ffe600,  
+    0 0 30px #ffe600;  
+}  
+  
+.status-red{  
+    color:#ff003c;  
+    text-shadow:  
+    0 0 5px #ff003c,  
+    0 0 15px #ff003c,  
+    0 0 30px #ff003c,  
+    0 0 60px #ff003c;  
+}  
+  
+.historico-wrapper{  
+    width:100%;  
+    height:110px;  
+    overflow-y:auto;  
+    overflow-x:hidden;  
+    border-radius:14px;  
+    border:1px solid rgba(0,225,255,.35);  
+    background:rgba(0,0,0,.45);  
+    padding:8px;  
+    margin-bottom:18px;  
+    scrollbar-width:none;  
+}  
+  
+.historico-wrapper::-webkit-scrollbar{  
+    display:none;  
+}  
+  
+.historico{  
+    display:flex;  
+    flex-wrap:wrap;  
+    gap:8px;  
+}  
+  
+.pedra{  
+    position:relative;  
+    width:42px;  
+    height:42px;  
+    border-radius:10px;  
+    display:flex;  
+    align-items:center;  
+    justify-content:center;  
+    font-size:16px;  
+    animation:aparecer .3s ease;  
+}  
+  
+.delete-btn{  
+    position:absolute;  
+    top:-5px;  
+    right:-5px;  
+    width:16px;  
+    height:16px;  
+    border:none;  
+    border-radius:50%;  
+    background:#00e1ff;  
+    color:#000;  
+    font-size:9px;  
+    cursor:pointer;  
+}  
+  
+.red{  
+    background:#ff003c;  
+    box-shadow:  
+    0 0 10px #ff003c,  
+    0 0 20px #ff003c;  
+}  
+  
+.black{  
+    background:#000;  
+    border:2px solid #00e1ff;  
+    box-shadow:  
+    0 0 10px #00e1ff;  
+}  
+  
+.white{  
+    background:#fff;  
+    color:#000;  
+    box-shadow:  
+    0 0 10px #fff;  
+}  
+  
+.botoes{  
+    display:flex;  
+    justify-content:center;  
+    gap:10px;  
+    flex-wrap:wrap;  
+    margin-bottom:14px;  
+}  
+  
+.btn{  
+    width:145px;  
+    height:42px;  
+    border:none;  
+    border-radius:10px;  
+    font-size:11px;  
+    font-weight:800;  
+    cursor:pointer;  
+    transition:.3s;  
+}  
+  
+.btn:hover{  
+    transform:scale(1.05);  
+}  
+  
+.btn-red{  
+    background:#ff003c;  
+    color:#fff;  
+    box-shadow:0 0 10px #ff003c;  
+}  
+  
+.btn-black{  
+    background:#000;  
+    color:#fff;  
+    border:2px solid #00e1ff;  
+    box-shadow:0 0 10px #00e1ff;  
+}  
+  
+.btn-white{  
+    background:#fff;  
+    color:#000;  
+    box-shadow:0 0 10px #fff;  
+}  
+  
+.placar{  
+    width:100%;  
+    display:flex;  
+    justify-content:center;  
+    align-items:center;  
+    gap:8px;  
+    flex-wrap:wrap;  
+    margin-bottom:18px;  
+}  
+  
+.score-btn{  
+    min-width:95px;  
+    height:38px;  
+    border:none;  
+    border-radius:10px;  
+    font-size:10px;  
+    font-weight:800;  
+    display:flex;  
+    justify-content:space-between;  
+    align-items:center;  
+    padding:0 10px;  
+}  
+  
+.score-btn span{  
+    font-size:14px;  
+    font-weight:800;  
+}  
+  
+.green-btn{  
+    background:#00ff66;  
+    color:#000;  
+    box-shadow:  
+    0 0 5px #00ff66,  
+    0 0 15px #00ff66;  
+}  
+  
+.white-btn-score{  
+    background:#fff;  
+    color:#000;  
+    box-shadow:  
+    0 0 5px #fff,  
+    0 0 15px #fff;  
+}  
+  
+.loss-btn{  
+    background:#ff003c;  
+    color:#fff;  
+    box-shadow:  
+    0 0 5px #ff003c,  
+    0 0 15px #ff003c;  
+}  
+  
+.reset-btn{  
+    background:#111;  
+    color:#00e1ff;  
+    border:2px solid #00e1ff;  
+    box-shadow:0 0 10px #00e1ff;  
+    cursor:pointer;  
+}  
+  
+.sinal-area{  
+    display:flex;  
+    justify-content:center;  
+    align-items:center;  
+    margin-top:20px;  
+}  
+  
+.signal-ball{  
+    width:240px;  
+    height:240px;  
+    border-radius:50%;  
+    display:flex;  
+    justify-content:center;  
+    align-items:center;  
+    background:#fff;  
+    transition:.4s;  
+    box-shadow:  
+    0 0 25px rgba(255,255,255,.7),  
+    inset 0 0 25px rgba(255,255,255,.7);  
+}  
+  
+#signalText{  
+    font-size:120px;  
+    font-weight:800;  
+}  
+  
+@keyframes pulsar{  
+  
+    from{  
+        opacity:.5;  
+        transform:scale(.9);  
+    }  
+  
+    to{  
+        opacity:1;  
+        transform:scale(1.2);  
+    }  
+  
+}  
+  
+@keyframes aparecer{  
+  
+    from{  
+        opacity:0;  
+        transform:scale(.5);  
+    }  
+  
+    to{  
+        opacity:1;  
+        transform:scale(1);  
+    }  
+  
+}  
+  
+@keyframes neonPulse{  
+  
+    from{  
+        opacity:.7;  
+    }  
+  
+    to{  
+        opacity:1;  
+    }  
+  
+}  
+  
+@media(max-width:700px){  
+  
+    body{  
+        overflow:auto;  
+    }  
+  
+    .btn{  
+        width:100%;  
+    }  
+  
+    .signal-ball{  
+        width:180px;  
+        height:180px;  
+    }  
+  
+    #signalText{  
+        font-size:90px;  
+    }  
+  
+}  
+  
+</style>  </head>  <body>  <canvas id="matrix"></canvas>
+
+<div class="top">  <div class="logo">  
+    SUPERBOT VIP  
+</div>  
+
+<div class="online-box">  
+
+    <div class="online-btn"></div>  
+
+    <div class="online-text">  
+        ONLINE  
+    </div>  
+
+</div>
+
+</div>  <div class="container">  <div class="box">  
+
+    <div class="titulo">  
+        HISTÓRICO DA BLAZE  
+    </div>  
+
+    <div class="status status-blue" id="statusText">  
+        AGUARDANDO PADRÃO...  
+    </div>  
+
+    <div class="historico-wrapper">  
+        <div class="historico" id="historico"></div>  
+    </div>  
+
+    <div class="botoes">  
+
+        <button class="btn btn-red"  
+        onclick="addCor('red')">  
+        🔴 VERMELHO  
+        </button>  
+
+        <button class="btn btn-black"  
+        onclick="addCor('black')">  
+        ⚫ PRETO  
+        </button>  
+
+        <button class="btn btn-white"  
+        onclick="addCor('white')">  
+        ⚪ BRANCO  
+        </button>  
+
+    </div>  
+
+    <div class="placar">  
+
+        <div class="score-btn green-btn">  
+            GREEN  
+            <span id="greenCount">0</span>  
+        </div>  
+
+        <div class="score-btn white-btn-score">  
+            BRANCO  
+            <span id="whiteCount">0</span>  
+        </div>  
+
+        <div class="score-btn loss-btn">  
+            LOSS  
+            <span id="lossCount">0</span>  
+        </div>  
+
+        <button class="score-btn reset-btn"  
+        onclick="resetPlacar()">  
+            RESET  
+            <span>🗑️</span>  
+        </button>  
+
+        <button class="score-btn reset-btn"  
+        onclick="resetHistorico()">  
+            LIMPAR  
+            <span>🧹</span>  
+        </button>  
+
+    </div>  
+
+    <div class="sinal-area">  
+
+        <div class="signal-ball"  
+        id="signalBall">  
+
+            <div id="signalText">  
+                ...  
+            </div>  
+
+        </div>  
+
+    </div>  
+
+</div>
+
+</div>  <script>  
+  
+let historico =  
+JSON.parse(localStorage.getItem('historico')) || [];  
+  
+let greens =  
+parseInt(localStorage.getItem('greens')) || 0;  
+  
+let whites =  
+parseInt(localStorage.getItem('whites')) || 0;  
+  
+let losses =  
+parseInt(localStorage.getItem('losses')) || 0;  
+  
+let entradaAtiva = false;  
+let tentativaGale = 0;  
+let corEntrada = null;  
+  
+/* ESTRATÉGIAS NOVAS */  
+  
+const estrategias = [  
+  
+{padrao:['V','P','V','V','V','V','V'],sinal:'V'},  
+{padrao:['B','B','V','V'],sinal:'V'},  
+{padrao:['B','B','V','V','V','V','P'],sinal:'V'},  
+{padrao:['P','V','P','P','P','P','P','P'],sinal:'P'},  
+{padrao:['B','P','P','P','P','P'],sinal:'V'},  
+{padrao:['B','V','V','V','V','V'],sinal:'P'},  
+{padrao:['B','B','P','P','P'],sinal:'V'},  
+{padrao:['P','P','V','V','V','P','P'],sinal:'P'},  
+{padrao:['P','V','V','P','V'],sinal:'V'},  
+{padrao:['P','P','V','P','P','V'],sinal:'V'},  
+{padrao:['V','V','P','V','V','P','V','V'],sinal:'P'},  
+{padrao:['P','P','V','P','V','V','P'],sinal:'V'},  
+{padrao:['P','V','P','P','V','P','V'],sinal:'V'},  
+{padrao:['V','V','P','V','B'],sinal:'P'},  
+{padrao:['B','P','P','V','V','V'],sinal:'P'},  
+{padrao:['P','P','P','V','P','V','V','V'],sinal:'V'},  
+{padrao:['P','P','V','P','P'],sinal:'V'},  
+{padrao:['V','P','P','V','V','P','V','P','V','V','V'],sinal:'P'},  
+{padrao:['V','V','X','X','X','X','X','X','V','P','V','V','P'],sinal:'V'},  
+{padrao:['V','V','X','X','X','X','X','P','P','V','V'],sinal:'V'},  
+{padrao:['V','V','X','X','X','X','X','P','V','V','P','P'],sinal:'P'},  
+{padrao:['P','P','X','X','X','X','X','V','V','P','P','V','P'],sinal:'V'},  
+{padrao:['P','P','X','X','X','X','X','P','P','V','V','V'],sinal:'V'},  
+{padrao:['P','P','X','X','X','X','X','V','P','V','V','P','V'],sinal:'V'}  
+  
+];  
+  
+function converter(cor){  
+  
+    if(cor === 'red') return 'V';  
+    if(cor === 'black') return 'P';  
+    if(cor === 'white') return 'B';  
+  
+}  
+  
+function salvar(){  
+  
+    localStorage.setItem(  
+    'historico',  
+    JSON.stringify(historico)  
+    );  
+  
+    localStorage.setItem('greens',greens);  
+    localStorage.setItem('whites',whites);  
+    localStorage.setItem('losses',losses);  
+  
+}  
+  
+function addCor(cor){  
+  
+    historico.unshift(cor);  
+  
+    if(historico.length > 120){  
+  
+        historico.pop();  
+  
+    }  
+  
+    verificarResultado(cor);  
+  
+    salvar();  
+  
+    render();  
+  
+    analisar();  
+  
+}  
+  
+function verificarResultado(cor){  
+  
+    if(!entradaAtiva) return;  
+  
+    if(cor === 'white'){  
+  
+        whites++;  
+  
+        entradaAtiva = false;  
+  
+        atualizarPlacar();  
+  
+        setStatus('⚪ BRANCO');  
+  
+        return;  
+  
+    }  
+  
+    if(cor === corEntrada){  
+  
+        greens++;  
+  
+        entradaAtiva = false;  
+  
+        atualizarPlacar();  
+  
+        setStatus('✅ GREEN');  
+  
+        return;  
+  
+    }  
+  
+    tentativaGale++;  
+  
+    if(tentativaGale === 1){  
+  
+        setStatus('⚠️ FAZER GALE 1');  
+  
+    }else{  
+  
+        losses++;  
+  
+        entradaAtiva = false;  
+  
+        atualizarPlacar();  
+  
+        setStatus('❌ LOSS');  
+  
+    }  
+  
+}  
+  
+function analisar(){  
+  
+    if(entradaAtiva) return;  
+  
+    const signal =  
+    document.getElementById('signalText');  
+  
+    const ball =  
+    document.getElementById('signalBall');  
+  
+    let atual =  
+    historico.map(converter);  
+  
+    let encontrou = false;  
+  
+    estrategias.forEach(estrategia=>{  
+  
+        const tamanho =  
+        estrategia.padrao.length;  
+  
+        const ultimos =  
+        atual.slice(0,tamanho);  
+  
+        const invertido =  
+        [...ultimos].reverse();  
+  
+        let bateu = true;  
+  
+        for(let i = 0; i < tamanho; i++){  
+  
+            if(  
+                estrategia.padrao[i] === 'X'  
+            ){  
+  
+                continue;  
+  
+            }  
+  
+            if(  
+                estrategia.padrao[i]  
+                !== invertido[i]  
+            ){  
+  
+                bateu = false;  
+  
+                break;  
+  
+            }  
+  
+        }  
+  
+        if(bateu){  
+  
+            encontrou = true;  
+  
+            entradaAtiva = true;  
+  
+            tentativaGale = 0;  
+  
+            if(estrategia.sinal === 'V'){  
+  
+                corEntrada = 'red';  
+  
+                signal.innerHTML = '🔴';  
+  
+                ball.style.background =  
+                '#ff003c';  
+  
+                ball.style.border =  
+                'none';  
+  
+                ball.style.boxShadow =  
+                `  
+                0 0 40px #ff003c,  
+                0 0 80px #ff003c,  
+                inset 0 0 40px #ff003c  
+                `;  
+  
+                setStatus('🎯 SINAL ENCONTRADO');  
+  
+            }  
+  
+            if(estrategia.sinal === 'P'){  
+  
+                corEntrada = 'black';  
+  
+                signal.innerHTML = '⚫';  
+  
+                ball.style.background =  
+                '#000';  
+  
+                ball.style.border =  
+                '5px solid #00e1ff';  
+  
+                ball.style.boxShadow =  
+                `  
+                0 0 40px #00e1ff,  
+                0 0 80px #00e1ff,  
+                inset 0 0 40px #00e1ff  
+                `;  
+  
+                setStatus('🎯 SINAL ENCONTRADO');  
+  
+            }  
+  
+        }  
+  
+    });  
+  
+    if(!encontrou){  
+  
+        signal.innerHTML = '...';  
+  
+        ball.style.background = '#fff';  
+  
+        ball.style.border = 'none';  
+  
+        ball.style.boxShadow =  
+        `  
+        0 0 25px rgba(255,255,255,.7),  
+        inset 0 0 25px rgba(255,255,255,.7)  
+        `;  
+  
+        setStatus('AGUARDANDO PADRÃO...');  
+  
+    }  
+  
+}  
+  
+function setStatus(texto){  
+  
+    const status =  
+    document.getElementById('statusText');  
+  
+    status.innerHTML = texto;  
+  
+    status.classList.remove(  
+    'status-blue',  
+    'status-green',  
+    'status-yellow',  
+    'status-red'  
+    );  
+  
+    if(texto.includes('AGUARDANDO')){  
+  
+        status.classList.add('status-blue');  
+  
+    }  
+  
+    if(  
+        texto.includes('SINAL')  
+        ||  
+        texto.includes('GREEN')  
+    ){  
+  
+        status.classList.add('status-green');  
+  
+    }  
+  
+    if(texto.includes('GALE')){  
+  
+        status.classList.add('status-yellow');  
+  
+    }  
+  
+    if(texto.includes('LOSS')){  
+  
+        status.classList.add('status-red');  
+  
+    }  
+  
+}  
+  
+function render(){  
+  
+    const box =  
+    document.getElementById('historico');  
+  
+    box.innerHTML = '';  
+  
+    historico.forEach((cor,index)=>{  
+  
+        const pedra =  
+        document.createElement('div');  
+  
+        pedra.classList.add('pedra');  
+  
+        if(cor === 'red'){  
+  
+            pedra.classList.add('red');  
+            pedra.innerHTML = '🔴';  
+  
+        }  
+  
+        if(cor === 'black'){  
+  
+            pedra.classList.add('black');  
+            pedra.innerHTML = '⚫';  
+  
+        }  
+  
+        if(cor === 'white'){  
+  
+            pedra.classList.add('white');  
+            pedra.innerHTML = '⚪';  
+  
+        }  
+  
+        const del =  
+        document.createElement('button');  
+  
+        del.classList.add('delete-btn');  
+  
+        del.innerHTML = '×';  
+  
+        del.onclick = ()=>{  
+  
+            historico.splice(index,1);  
+  
+            salvar();  
+  
+            render();  
+  
+            analisar();  
+  
+        };  
+  
+        pedra.appendChild(del);  
+  
+        box.appendChild(pedra);  
+  
+    });  
+  
+}  
+  
+function atualizarPlacar(){  
+  
+    document.getElementById(  
+    'greenCount').innerHTML =  
+    greens;  
+  
+    document.getElementById(  
+    'whiteCount').innerHTML =  
+    whites;  
+  
+    document.getElementById(  
+    'lossCount').innerHTML =  
+    losses;  
+  
+}  
+  
+function resetPlacar(){  
+  
+    greens = 0;  
+    whites = 0;  
+    losses = 0;  
+  
+    salvar();  
+  
+    atualizarPlacar();  
+  
+    setStatus('🗑️ PLACAR RESETADO');  
+  
+}  
+  
+function resetHistorico(){  
+  
+    historico = [];  
+  
+    entradaAtiva = false;  
+  
+    tentativaGale = 0;  
+  
+    corEntrada = null;  
+  
+    localStorage.removeItem(  
+    'historico'  
+    );  
+  
+    render();  
+  
+    analisar();  
+  
+    setStatus('🧹 HISTÓRICO LIMPO');  
+  
+}  
+  
+render();  
+analisar();  
+atualizarPlacar();  
+  
+const canvas =  
+document.getElementById('matrix');  
+  
+const ctx =  
+canvas.getContext('2d');  
+  
+function resizeCanvas(){  
+  
+    canvas.width =  
+    window.innerWidth;  
+  
+    canvas.height =  
+    window.innerHeight;  
+  
+}  
+  
+resizeCanvas();  
+  
+const letras =  
+'01SUPERBOTVIP777';  
+  
+const matrix =  
+letras.split('');  
+  
+const fontSize = 16;  
+  
+let columns =  
+Math.floor(canvas.width / fontSize);  
+  
+let drops = [];  
+  
+function resetMatrix(){  
+  
+    columns =  
+    Math.floor(canvas.width / fontSize);  
+  
+    drops = [];  
+  
+    for(let x = 0; x < columns; x++){  
+  
+        drops[x] = 1;  
+  
+    }  
+  
+}  
+  
+resetMatrix();  
+  
+function drawMatrix(){  
+  
+    ctx.fillStyle =  
+    'rgba(0,0,0,0.08)';  
+  
+    ctx.fillRect(  
+    0,  
+    0,  
+    canvas.width,  
+    canvas.height  
+    );  
+  
+    ctx.fillStyle =  
+    '#00e1ff';  
+  
+    ctx.shadowColor =  
+    '#00e1ff';  
+  
+    ctx.shadowBlur = 12;  
+  
+    ctx.font =  
+    fontSize + 'px Orbitron';  
+  
+    for(let i = 0; i < drops.length; i++){  
+  
+        const text =  
+        matrix[  
+        Math.floor(  
+        Math.random() *  
+        matrix.length  
+        )];  
+  
+        ctx.fillText(  
+        text,  
+        i * fontSize,  
+        drops[i] * fontSize  
+        );  
+  
+        if(  
+            drops[i] * fontSize >  
+            canvas.height  
+            &&  
+            Math.random() > 0.975  
+        ){  
+  
+            drops[i] = 0;  
+  
+        }  
+  
+        drops[i]++;  
+  
+    }  
+  
+}  
+  
+setInterval(drawMatrix,35);  
+  
+window.addEventListener(  
+'resize',()=>{  
+  
+    resizeCanvas();  
+  
+    resetMatrix();  
+  
+});  
+  
+</script>  </body>  </html>
